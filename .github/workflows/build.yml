@@ -48,8 +48,11 @@ jobs:
     
     - name: Checkout repository
       uses: actions/checkout@v5
+
+    - name: Generate Variables
+      run: |
         echo "PINN_PATH=$PWD" >> $GITHUB_ENV
-        
+
     - name: Cache Toolchain
       uses: HiGarfield/cachewrtbuild@main
       with:
