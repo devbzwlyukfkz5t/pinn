@@ -64,9 +64,9 @@ jobs:
       id: compile
       run: |
         ./BUILDME.sh
+        echo "status=success" >> $GITHUB_OUTPUT
       
     - name: Organize Files
-      if: steps.compile.outputs.status == 'success'
       run: |
         cd $PINN_PATH/output/*
         ls $PINN_PATH/output/*
