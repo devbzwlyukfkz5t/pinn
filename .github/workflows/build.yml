@@ -71,8 +71,8 @@ jobs:
       
     - name: Organize Files
       run: |
-        cd $PINN_PATH/output/*
-        ls $PINN_PATH/output/*
+        cd $PINN_PATH/output/
+        ls $PINN_PATH/output/ -l
         echo "FIRMWARE_PATH=$PWD" >> $GITHUB_ENV
       
     - name: Upload Firmware To Artifact
