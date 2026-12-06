@@ -45,10 +45,26 @@ jobs:
         ./configure
         make
         sudo make install
+    
     - name: Checkout repository
       uses: actions/checkout@v5
-
+        echo "PINN_PATH=$PWD" >> $GITHUB_ENV
+    
     - name: Compile Firmware
       id: compile
       run: |
         ./BUILDME.sh
+      
+    - name: Organize Files
+      if: steps.compile.outputs.status == 'success'
+      run: |
+        cd $PINN_PATH/output/*
+        ls $PINN_PATH/output/*
+        echo "FIRMWARE_PATH=$PWD" >> $GITHUB_ENV
+      
+    - name: Upload Firmware To Artifact
+      if: steps.compile.outputs.status == 'success'
+      uses: actions/upload-artifact@main
+      with:
+        name: pinn
+        path: ${{ env.FIRMWARE_PATH }}
