@@ -56,7 +56,7 @@ jobs:
     - name: Cache Toolchain
       uses: HiGarfield/cachewrtbuild@main
       with:
-        ccache: false
+        ccache: true
         mixkey: pinn
         prefix: ${{ env.PINN_PATH }}
       
