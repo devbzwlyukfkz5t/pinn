@@ -51,5 +51,4 @@ jobs:
     - name: Compile Firmware
       id: compile
       run: |
-        cd pinn
         ./BUILDME.sh
