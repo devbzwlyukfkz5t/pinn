@@ -49,7 +49,14 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v5
         echo "PINN_PATH=$PWD" >> $GITHUB_ENV
-    
+        
+    - name: Cache Toolchain
+      uses: HiGarfield/cachewrtbuild@main
+      with:
+        ccache: false
+        mixkey: pinn
+        prefix: ${{ env.PINN_PATH }}
+      
     - name: Compile Firmware
       id: compile
       run: |
