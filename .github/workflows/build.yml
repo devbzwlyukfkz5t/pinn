@@ -33,7 +33,7 @@ jobs:
       env:
         DEBIAN_FRONTEND: noninteractive
       run: |
-        sudo apt-get -y install build-essential rsync texinfo libncurses-dev whois unzip bc qt4-linguist-tools libssl-dev libgmp-dev
+        sudo apt-get -y install build-essential rsync texinfo libncurses-dev whois unzip bc libssl-dev libgmp-dev
         sudo apt-get -y install software-properties-common  
         sudo add-apt-repository ppa:rock-core/qt4
         sudo apt update
