@@ -53,12 +53,15 @@ jobs:
       run: |
         echo "PINN_PATH=$PWD" >> $GITHUB_ENV
 
-    - name: Cache Toolchain
-      uses: HiGarfield/cachewrtbuild@main
+    - name: Cache Buildroot downloads and ccache
+      uses: actions/cache@v5
       with:
-        ccache: true
-        mixkey: pinn
-        prefix: ${{ env.PINN_PATH }}
+        path: |
+          buildroot/dl
+          ~/.buildroot-ccache
+        key: ${{ runner.os }}-buildroot-${{ hashFiles('configs/*_defconfig') }}
+        restore-keys: |
+          ${{ runner.os }}-buildroot-
       
     - name: Compile Firmware
       id: compile
