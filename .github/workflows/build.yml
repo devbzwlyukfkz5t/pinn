@@ -35,7 +35,7 @@ jobs:
       run: |
         sudo apt-get -y install build-essential rsync texinfo libncurses-dev whois unzip bc libssl-dev libgmp-dev
         sudo apt-get -y install software-properties-common  
-        sudo add-apt-repository ppa:rock-core/qt4
+        sudo add-apt-repository ppa:ubuntuhandbook1/ppa
         sudo apt update
         sudo apt-get -y install qt4-linguist-tools
         sudo apt-get -y install qt4-dev-tools libqt4-dev libqtcore4 libqtgui4
